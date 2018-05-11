@@ -1,6 +1,6 @@
 I pick Los Angeles as the city of choice since I am interested in AirBnB listings in LA.
 
-1.
+# 1. What is the most expensive listing?
 ```sql
 SELECT 
 	Max(price) p,
@@ -48,3 +48,8 @@ ON test.p = summary_listings.price
 "999"	"12021655"	"Film Shoot PERFECTION!LUXURY + POOL"	"12583311"	"Ms."	""	"Westchester"	"33.96962029928754"	"-118.4123740336925"	"Entire home/apt"	"999"	"1"	"0"	""	""	"2"	"365"*/
 ```
 
+From this, it looks as though $999 a night is the maximum price (although I don't see how $9999 was possible).  All these listings look as though it exploits the image of Los Angeles associated with celebrities and movies.  Perhaps unsurprisingly these properties don't look like they get too many visitors.  There's a few that have no reviews at all.  When I look at the detailed listing for the same thing, I see that the $9999 listing doesn't exist there.  I also see, interestingly, that one listing for $999 is in Skid Row which is an area in Downtown that has large numbers of homeless.  I wonder why anyone would rent it.  When I went to the URL that listing no longer exists.
+
+I checked a few of the other listings.  One of them, has the price at $1299 now.  So this data is no longer the latest.
+
+# 2. What is the most popular neighborhood?
