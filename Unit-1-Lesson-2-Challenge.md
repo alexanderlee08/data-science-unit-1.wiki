@@ -53,3 +53,17 @@ From this, it looks as though $999 a night is the maximum price (although I don'
 I checked a few of the other listings.  One of them, has the price at $1299 now.  So this data is no longer the latest.
 
 # 2. What is the most popular neighborhood?
+
+There are four ways that come to min for me to answer this question.  We can look at:
+1. The listings per neighborhood.  We can assume that neighborhoods that are popular and often rented would have many listings.
+2. We can look at the number of calendar reservations per listing per neighborhood
+3. We can look at the reviews per neighborhood.  This way is complicated.  Since not all listings have reviews, I would ignore them as irrelevant. We could look at:
+3.1. What percentage of listings have reviews per neighborhood.  Since we are not using Python in this exercise, I don't think I need to chart anything to weigh the listings.  For this question popular is synonymous with "active".  
+3.2. But not all reviews are equal.  We could average the reviews that do exist (mean) or we can find the meridian.  Since this exercise is only to use SQL, I think that finding the mean of the reviews that do exist is probably good enough. 
+4. The last way is the most complicated.  We could find the average price of the property that is rented out weighted by the number of rentals for that property.  For example if a neighborhood has 3 properties, with one property not rented out, one property rented once at $120 and one property rented twice at $150, the average would be ($100 + $150 + $150) / 3 = $140.  I would throw out the property that is not rented out since we are not asking for the quality of the neighborhood only the most popular.  The most "popular" neighborhood would have the highest average price since in the economic sense, people "vote" with their dollars.  This last way might be the least relevant to answer this question but I will try to do it.
+
+So I'll do all 5 approaches (item 3 has 2 approaches) because this is an exercise in playing with SQL.
+
+# 3.  What is the cheapest or busiest time of year to go to your city?
+
+This has two questions.  I need to look at the price of rentals per calendar period and I will look at the most rentals per calendar period.  In both instances because I am not charting in Python I will separate out the time by month so it is easier to compare.
