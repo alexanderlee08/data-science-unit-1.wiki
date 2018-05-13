@@ -67,3 +67,39 @@ So I'll do all 5 approaches (item 3 has 2 approaches) because this is an exercis
 # 3.  What is the cheapest or busiest time of year to go to your city?
 
 This has two questions.  I need to look at the price of rentals per calendar period and I will look at the most rentals per calendar period.  In both instances because I am not charting in Python I will separate out the time by month so it is easier to compare.
+
+## 3.1 Busiest Time of Year (per Month)
+
+The first thing I did was check the dates by selecting Min and Max for calendar.  As it turns out, the Min and Max are a year apart at 05-02-2017 and 05-02-2018.  I expect Dec and Jan to be the busiest time if people aren't using those rentals for their own guests, and if they are in town to service those rentals.
+
+```sql
+SELECT 
+	COUNT(listing_id) counter,
+	strftime('%m', date) mon
+FROM 
+	calendar
+GROUP BY mon
+ORDER BY counter DESC
+
+/*results
+"968936"	"01"
+"968936"	"03"
+"968936"	"05"
+"968936"	"07"
+"968936"	"08"
+"968936"	"10"
+"968936"	"12"
+"937680"	"04"
+"937680"	"06"
+"937680"	"09"
+"937680"	"11"
+"875168"	"02"
+```
+
+It's very weird that 01, 03, 05, 07, 08, 10 and 12 were tied for first.  04, 06, 09 and 11 were also tied.  These results make me think something is wrong with the data, such as the AirBnB dump had a limit on the number of records they were willing to let go... but given that there were two ties, I have no idea what is going on.  
+
+When I summed the values up, they equal the number of rows in calendar.  So that's really weird... it doesn't seem like I did anything wrong.  So it seems like this test is not good.  I have no way of verifying if the data is good or getting another set so I'm just going to move on.
+
+## 3.2 Price of Rentals (per Month)
+
+Since that last test counted the number of rentals per month, I would imagine the price fluctuates per month.  So I can take the average per month, and compare that.  Even though the numbers vary per month, I would assume that even if the number of records per month was limited due to AirBnB's data dump, that the records would probably still be a random sample.  Since the number of records are so large, I think it would be a good sample if the records are truly random.
