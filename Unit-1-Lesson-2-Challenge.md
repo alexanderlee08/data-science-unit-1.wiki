@@ -329,6 +329,8 @@ I forgot about Venice, Santa Monica and Long Beach.  It makes sense that beach f
 
 ## 2. We can look at the number of calendar reservations per listing per neighborhood
 
+I choose to look at this because I have dates for this.  I could look at the number of reviews per property but I have no idea how many properties are not listed at the time of this data dump that were listed previously.
+
 3. We can look at the reviews per neighborhood.  This way is complicated.  Since not all listings have reviews, I would ignore them as irrelevant. We could look at:
 3.1. What percentage of listings have reviews per neighborhood.  Since we are not using Python in this exercise, I don't think I need to chart anything to weigh the listings.  For this question popular is synonymous with "active".  
 3.2. But not all reviews are equal.  We could average the reviews that do exist (mean) or we can find the meridian.  Since this exercise is only to use SQL, I think that finding the mean of the reviews that do exist is probably good enough. 
@@ -336,7 +338,7 @@ I forgot about Venice, Santa Monica and Long Beach.  It makes sense that beach f
 
 # 3.  What is the cheapest or busiest time of year to go to your city?
 
-This has two questions.  I need to look at the price of rentals per calendar period and I will look at the most rentals per calendar period.  In both instances because I am not charting in Python I will separate out the time by month so it is easier to compare.
+This has two questions.  I need to look at the price of rentals per calendar period and I will look at the most rentals per calendar period.  In both instances because I am not charting in Python I will separate out the time by month so it is easier to compare.  
 
 ## 3.1 Busiest Time of Year (per Month)
 
@@ -385,4 +387,63 @@ GROUP BY mon
 ORDER BY av DESC
 ```
 
-I ran into a few problems here.  The average keeps being 0 even when I exclude price as 0 and price as null.
+I ran into a few problems here.  The average keeps being 0 even when I exclude price as 0 and price as null.  I realized that SQLite imported everything as text.  So I deleted the table, re-created it with price as an integer and then re-imported the data.  The data was littered with $ and commas, so I removed those with an update and replace statement.  I then ran the code above and got the following:
+
+```sql
+/*results
+"215.485067436327"	"05"
+"214.675723664578"	"06"
+"214.40627857176"	"12"
+"213.576359439485"	"08"
+"212.741122467741"	"11"
+"210.418838776465"	"01"
+"209.748419927456"	"03"
+"209.690516989175"	"02"
+"208.927299256472"	"07"
+"208.199488093363"	"04"
+"207.747196552298"	"09"
+"205.620741958758"	"10"
+*/
+```
+
+This is surprising since 05 and 06 are before summer when school is still in session.  I suppose it's possible that there are less listings then because people want to use their property (due to school) so the average goes up.  Having Dec, Aug and Nov as the next months makes sense to me.
+
+I decide to run it another way to see the total count.
+
+```sql
+WITH
+	pre_price
+AS (
+SELECT 
+	SUM(price) sum_price,
+	COUNT(price) count_price,
+	strftime('%m', date) mon
+FROM 
+	calendar
+GROUP BY mon)
+
+SELECT
+	mon,
+	(sum_price / count_price) av,
+	sum_price,
+	count_price
+FROM 
+	pre_price
+ORDER BY av DESC
+
+/*results
+mon      av      sum_price       count_price
+"05"	"215"	"98625576"	"457691"
+"06"	"214"	"115100536"	"536160"
+"12"	"214"	"106230378"	"495463"
+"08"	"213"	"116490313"	"545427"
+"11"	"212"	"101823007"	"478624"
+"01"	"210"	"105696539"	"502315"
+"02"	"209"	"95328035"	"454613"
+"03"	"209"	"105765431"	"504249"
+"04"	"208"	"101759790"	"488761"
+"07"	"208"	"125576380"	"601053"
+"09"	"207"	"118585216"	"570815"
+"10"	"205"	"122547906"	"595990"*/
+```
+This confirms that in May there is less reviewed properties but June has more (maybe people getting a jump on the summer).  Surprisingly Dec has less reviews, but that number is higher in Aug.  Oct has the most reviews, and that's also surprising... although it may not be if people are using Oct to travel for work.  I have no idea why people are renting.  This data needs additional information to be made sense of.
