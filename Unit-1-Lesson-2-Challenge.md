@@ -103,3 +103,16 @@ When I summed the values up, they equal the number of rows in calendar.  So that
 ## 3.2 Price of Rentals (per Month)
 
 Since that last test counted the number of rentals per month, I would imagine the price fluctuates per month.  So I can take the average per month, and compare that.  Even though the numbers vary per month, I would assume that even if the number of records per month was limited due to AirBnB's data dump, that the records would probably still be a random sample.  Since the number of records are so large, I think it would be a good sample if the records are truly random.
+
+```sql
+SELECT 
+	AVG(CASE WHEN price <> 0 THEN price ELSE NULL END) av,
+	strftime('%m', date) mon
+FROM 
+	calendar
+WHERE (price IS NOT NULL) AND (price != 0)
+GROUP BY mon
+ORDER BY av DESC
+```
+
+I ran into a few problems here.  The average keeps being 0 even when I exclude price as 0 and price as null.
