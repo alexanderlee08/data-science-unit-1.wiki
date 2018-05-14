@@ -366,47 +366,47 @@ GROUP BY
 ORDER BY neighbourhood_count DESC
 
 /*results:
-""	"4985"
-"Mid-Wilshire"	"1753"
-"Hollywood"	"1226"
-"Hollywood Hills"	"784"
-"Venice"	"784"
-"Studio City"	"680"
-"Downtown"	"610"
-"West Hollywood"	"583"
-"East Hollywood"	"582"
-"Pasadena"	"544"
-"Elysian Valley"	"491"
-"Long Beach"	"388"
-"Silver Lake"	"378"
-"South Pasadena"	"365"
-"Westlake"	"363"
-"Mar Vista"	"360"
-"Van Nuys"	"349"
-"South LA"	"345"
-"Highland Park"	"344"
-"West Adams"	"332"
-"Northridge"	"327"
-"Cahuenga Pass"	"324"
-"Westwood"	"317"
-"El Sereno"	"298"
-"Sherman Oaks"	"297"
-"Los Feliz"	"295"
-"Westside"	"278"
-"Altadena"	"275"
-"Echo Park"	"275"
-"Lincoln Heights"	"271"
-"Culver City"	"269"
-"Laurel Canyon"	"264"
-"Santa Monica"	"245"
-"San Gabriel"	"171"
-"Carson"	"88"*/
+""	"1585"
+"Mid-Wilshire"	"802"
+"West Hollywood"	"512"
+"Santa Monica"	"485"
+"Los Feliz"	"435"
+"Brentwood"	"365"
+"Silver Lake"	"352"
+"Long Beach"	"342"
+"Hollywood Hills"	"311"
+"Venice"	"311"
+"Carson"	"277"
+"Elysian Valley"	"239"
+"Hollywood"	"234"
+"San Gabriel"	"194"
+"Pasadena"	"186"
+"East Hollywood"	"148"
+"Downtown"	"120"
+"Laurel Canyon"	"101"
+"Culver City"	"96"
+"Lincoln Heights"	"94"
+"Altadena"	"90"
+"Echo Park"	"90"
+"Westside"	"87"
+"Sherman Oaks"	"68"
+"El Sereno"	"67"
+"Studio City"	"50"
+"Westwood"	"48"
+"Cahuenga Pass"	"41"
+"Northridge"	"38"
+"West Adams"	"33"
+"Highland Park"	"21"
+"South LA"	"20"
+"Van Nuys"	"16"
+"Mar Vista"	"5"
+"Westlake"	"2"*/
 
-Surprisingly, perhaps Mid-Wilshire had the most reviews.  Mid-Wilshire however is a pretty active area close to Hollywood, Santa Monica and Downtown.  Next up is unsurprisingly, Hollywood.
+Surprisingly, perhaps Mid-Wilshire had the most reviews.  Mid-Wilshire however is a pretty active area close to Hollywood, Santa Monica and Downtown.  Next up is unsurprisingly, West Hollywood, and of course all these expensive, hip areas follow.
 
 ## 3. We can look at the reviews per neighborhood. 
 
-This way is complicated.  Since not all listings have reviews, I would ignore them as irrelevant. We could look at:
+This is complicated.  Since not all listings have reviews, I would ignore those as irrelevant since I can consider it not popular. We aren't looking at the % of reviewed property.  We could look at:
 
 # 3.1. What percentage of listings have reviews per neighborhood.
 
