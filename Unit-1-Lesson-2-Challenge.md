@@ -327,14 +327,98 @@ ORDER BY counted DESC
 
 I forgot about Venice, Santa Monica and Long Beach.  It makes sense that beach front properties would have move listings.
 
-## 2. We can look at the number of calendar reservations per listing per neighborhood
+## 2. We can look at the number of reservations per listing per neighborhood
 
-I choose to look at this because I have dates for this.  I could look at the number of reviews per property but I have no idea how many properties are not listed at the time of this data dump that were listed previously.
+I choose to look at this because I have dates for this.  What I want to do is group the reservations of properties that are no available (false), and match them with the neighborhoods they are in.  In the process, I need to match the availability of a listing_id with the detailed_review listing_id and then match the corresponding detailed_review id with a detailed_listing id and its corresponding neighborhood.
 
-3. We can look at the reviews per neighborhood.  This way is complicated.  Since not all listings have reviews, I would ignore them as irrelevant. We could look at:
-3.1. What percentage of listings have reviews per neighborhood.  Since we are not using Python in this exercise, I don't think I need to chart anything to weigh the listings.  For this question popular is synonymous with "active".  
-3.2. But not all reviews are equal.  We could average the reviews that do exist (mean) or we can find the meridian.  Since this exercise is only to use SQL, I think that finding the mean of the reviews that do exist is probably good enough. 
-4. The last way is the most complicated.  We could find the average price of the property that is rented out weighted by the number of rentals for that property.  For example if a neighborhood has 3 properties, with one property not rented out, one property rented once at $120 and one property rented twice at $150, the average would be ($100 + $150 + $150) / 3 = $140.  I would throw out the property that is not rented out since we are not asking for the quality of the neighborhood only the most popular.  The most "popular" neighborhood would have the highest average price since in the economic sense, people "vote" with their dollars.  This last way might be the least relevant to answer this question but I will try to do it.
+```sql
+WITH 
+	reviews_of_listings
+AS (
+SELECT 
+	calendar.listing_id temp_id,
+	calendar.available available,
+	detailed_reviews.listing_id listing_id,
+	detailed_reviews.id id,
+	COUNT(calendar.available) counter
+FROM 
+	calendar
+JOIN
+	detailed_reviews
+ON 
+	 (detailed_reviews.listing_id = calendar.listing_id) AND (calendar.available LIKE 'f')
+GROUP BY detailed_reviews.id
+)
+
+SELECT 
+	reviews_of_listings.id,
+	detailed_listings.id,
+	detailed_listings.neighbourhood,
+	SUM(reviews_of_listings.counter) neighbourhood_count
+FROM
+	reviews_of_listings
+JOIN 
+	detailed_listings
+ON
+	detailed_listings.id = reviews_of_listings.id
+GROUP BY
+	detailed_listings.neighbourhood
+ORDER BY neighbourhood_count DESC
+
+/*results:
+""	"4985"
+"Mid-Wilshire"	"1753"
+"Hollywood"	"1226"
+"Hollywood Hills"	"784"
+"Venice"	"784"
+"Studio City"	"680"
+"Downtown"	"610"
+"West Hollywood"	"583"
+"East Hollywood"	"582"
+"Pasadena"	"544"
+"Elysian Valley"	"491"
+"Long Beach"	"388"
+"Silver Lake"	"378"
+"South Pasadena"	"365"
+"Westlake"	"363"
+"Mar Vista"	"360"
+"Van Nuys"	"349"
+"South LA"	"345"
+"Highland Park"	"344"
+"West Adams"	"332"
+"Northridge"	"327"
+"Cahuenga Pass"	"324"
+"Westwood"	"317"
+"El Sereno"	"298"
+"Sherman Oaks"	"297"
+"Los Feliz"	"295"
+"Westside"	"278"
+"Altadena"	"275"
+"Echo Park"	"275"
+"Lincoln Heights"	"271"
+"Culver City"	"269"
+"Laurel Canyon"	"264"
+"Santa Monica"	"245"
+"San Gabriel"	"171"
+"Carson"	"88"*/
+
+Surprisingly, perhaps Mid-Wilshire had the most reviews.  Mid-Wilshire however is a pretty active area close to Hollywood, Santa Monica and Downtown.  Next up is unsurprisingly, Hollywood.
+
+## 3. We can look at the reviews per neighborhood. 
+
+This way is complicated.  Since not all listings have reviews, I would ignore them as irrelevant. We could look at:
+
+# 3.1. What percentage of listings have reviews per neighborhood.
+
+Since we are not using Python in this exercise, I don't think I need to chart anything to weigh the listings.  For this question popular is synonymous with "active".  
+
+# 3.2. But not all reviews are equal. 
+
+We could average the reviews that do exist (mean) or we can find the meridian.  Since this exercise is only to use SQL, I think that finding the mean of the reviews that do exist is probably good enough. 
+
+## 4. The last way is the most complicated.  We could find the average price of the property that is rented out weighted by the number of rentals for that property.
+
+For example if a neighborhood has 3 properties, with one property not rented out, one property rented once at $120 and one property rented twice at $150, the average would be ($100 + $150 + $150) / 3 = $140.  I would throw out the property that is not rented out since we are not asking for the quality of the neighborhood only the most popular.  The most "popular" neighborhood would have the highest average price since in the economic sense, people "vote" with their dollars.  This last way might be the least relevant to answer this question but I will try to do it.
 
 # 3.  What is the cheapest or busiest time of year to go to your city?
 
