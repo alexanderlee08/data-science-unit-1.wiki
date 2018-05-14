@@ -401,12 +401,13 @@ ORDER BY neighbourhood_count DESC
 "Van Nuys"	"16"
 "Mar Vista"	"5"
 "Westlake"	"2"*/
+```
 
 Surprisingly, perhaps Mid-Wilshire had the most reviews.  Mid-Wilshire however is a pretty active area close to Hollywood, Santa Monica and Downtown.  Next up is unsurprisingly, West Hollywood, and of course all these expensive, hip areas follow.
 
 ## 3. We can look at the reviews per neighborhood. 
 
-This is complicated.  Since not all listings have reviews, I would ignore those as irrelevant since I can consider it not popular. We aren't looking at the % of reviewed property.  We could look at:
+This is complicated.  We could look at:
 
 # 3.1. What percentage of listings have reviews per neighborhood.
 
