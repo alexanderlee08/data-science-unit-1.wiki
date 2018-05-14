@@ -532,3 +532,6 @@ mon      av      sum_price       count_price
 "10"	"205"	"122547906"	"595990"*/
 ```
 This confirms that in May there is less reviewed properties but June has more (maybe people getting a jump on the summer).  Surprisingly Dec has less reviews, but that number is higher in Aug.  Oct has the most reviews, and that's also surprising... although it may not be if people are using Oct to travel for work.  I have no idea why people are renting.  This data needs additional information to be made sense of.
+
+
+Popular neighbourhood by bookings by month
