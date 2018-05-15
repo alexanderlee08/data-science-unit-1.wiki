@@ -14,372 +14,62 @@ This listing is for 10,000 in Beverly Hills.  Interesting.
 
 # 2. What is the most popular neighborhood?
 
-There are five ways that come to min for me to answer this question.  I will do all five since the point of the exercise is to play with SQL. 
-
-## 1. The listings per neighborhood.  We can assume that neighborhoods that are popular and often rented would have many listings.
-
-I expect that Hollywood or Beverly Hills would have the most listings, and that poorer neighborhoods would have less desire for listings and less opportunity for residents to list.
+One way is to look at each neighbourhood by bookings by month.
 
 ```sql
-SELECT 
-	count(id) counted,
-	neighbourhood
-FROM summary_listings
-GROUP BY neighbourhood
-ORDER BY counted DESC
-
-/*results
-"2085"	"Venice"
-"1989"	"Hollywood"
-"1091"	"Long Beach"
-"950"	"Santa Monica"
-"923"	"Downtown"
-"857"	"West Hollywood"
-"772"	"Hollywood Hills"
-"738"	"Mid-Wilshire"
-"696"	"Silver Lake"
-"631"	"Koreatown"
-"575"	"Echo Park"
-"538"	"Pasadena"
-"520"	"Beverly Grove"
-"498"	"Sawtelle"
-"498"	"Westlake"
-"481"	"Hollywood Hills West"
-"463"	"Westwood"
-"462"	"North Hollywood"
-"461"	"Los Feliz"
-"435"	"East Hollywood"
-"434"	"Sherman Oaks"
-"408"	"Mid-City"
-"400"	"Mar Vista"
-"391"	"Beverly Hills"
-"386"	"Fairfax"
-"374"	"Studio City"
-"356"	"Rowland Heights"
-"331"	"Del Rey"
-"322"	"Palms"
-"321"	"Malibu"
-"316"	"Glendale"
-"287"	"Redondo Beach"
-"268"	"Woodland Hills"
-"263"	"Burbank"
-"252"	"Culver City"
-"251"	"Highland Park"
-"221"	"Arcadia"
-"214"	"Pico-Robertson"
-"211"	"Van Nuys"
-"209"	"Pico-Union"
-"204"	"Brentwood"
-"198"	"Pacific Palisades"
-"198"	"Topanga"
-"197"	"Westchester"
-"184"	"Manhattan Beach"
-"183"	"Valley Glen"
-"181"	"Altadena"
-"171"	"Inglewood"
-"168"	"Marina del Rey"
-"159"	"Eagle Rock"
-"157"	"Alhambra"
-"152"	"Torrance"
-"147"	"Exposition Park"
-"146"	"Encino"
-"144"	"Unincorporated Santa Monica Mountains"
-"142"	"Valley Village"
-"137"	"Beverly Crest"
-"135"	"Hermosa Beach"
-"126"	"Playa del Rey"
-"123"	"Monterey Park"
-"121"	"Hancock Park"
-"119"	"Larchmont"
-"118"	"Mount Washington"
-"117"	"Arlington Heights"
-"117"	"San Gabriel"
-"117"	"West Los Angeles"
-"112"	"Tarzana"
-"103"	"Atwater Village"
-"99"	"University Park"
-"96"	"Pomona"
-"94"	"Boyle Heights"
-"94"	"El Segundo"
-"93"	"Glassell Park"
-"93"	"Playa Vista"
-"93"	"Temple City"
-"92"	"Hacienda Heights"
-"91"	"San Pedro"
-"88"	"Santa Clarita"
-"87"	"Reseda"
-"86"	"Diamond Bar"
-"86"	"Gardena"
-"83"	"Montecito Heights"
-"82"	"Jefferson Park"
-"82"	"Walnut"
-"77"	"West Covina"
-"76"	"Carthay"
-"75"	"Northridge"
-"74"	"Harvard Heights"
-"74"	"Hawthorne"
-"73"	"Toluca Lake"
-"72"	"Chinatown"
-"70"	"West Hills"
-"67"	"South Pasadena"
-"66"	"Sun Valley"
-"65"	"Baldwin Hills/Crenshaw"
-"64"	"Lakewood"
-"63"	"Monrovia"
-"63"	"View Park-Windsor Hills"
-"62"	"West Adams"
-"60"	"Hyde Park"
-"60"	"Vermont Square"
-"58"	"Canoga Park"
-"58"	"Lincoln Heights"
-"58"	"Whittier"
-"57"	"Bel-Air"
-"53"	"El Sereno"
-"53"	"Winnetka"
-"50"	"Calabasas"
-"50"	"Rosemead"
-"48"	"Carson"
-"48"	"Rancho Palos Verdes"
-"47"	"Agoura Hills"
-"47"	"El Monte"
-"46"	"Azusa"
-"45"	"Lake Balboa"
-"44"	"East San Gabriel"
-"43"	"Windsor Square"
-"42"	"Adams-Normandie"
-"42"	"Century City"
-"40"	"Cheviot Hills"
-"40"	"Historic South-Central"
-"39"	"Industry"
-"38"	"Claremont"
-"37"	"Rancho Park"
-"36"	"Lawndale"
-"36"	"Palmdale"
-"35"	"Granada Hills"
-"34"	"Harbor Gateway"
-"33"	"Ladera Heights"
-"33"	"Leimert Park"
-"32"	"East Los Angeles"
-"32"	"La Cañada Flintridge"
-"31"	"Pico Rivera"
-"30"	"Lancaster"
-"29"	"Chatsworth"
-"29"	"North Hills"
-"28"	"Elysian Valley"
-"28"	"Lomita"
-"27"	"Cerritos"
-"27"	"La Verne"
-"27"	"Shadow Hills"
-"26"	"Beverlywood"
-"26"	"Glendora"
-"26"	"Norwalk"
-"25"	"East Pasadena"
-"24"	"Downey"
-"22"	"Tujunga"
-"21"	"Lynwood"
-"20"	"Cypress Park"
-"20"	"Del Aire"
-"20"	"La Crescenta-Montrose"
-"20"	"La Mirada"
-"20"	"West Carson"
-"19"	"Bellflower"
-"19"	"La Habra Heights"
-"19"	"Panorama City"
-"18"	"San Dimas"
-"18"	"Sylmar"
-"17"	"Avalon"
-"17"	"Montebello"
-"17"	"Signal Hill"
-"16"	"Covina"
-"16"	"Elysian Park"
-"16"	"South Gate"
-"16"	"Stevenson Ranch"
-"15"	"Duarte"
-"15"	"Veterans Administration"
-"14"	"Agua Dulce"
-"14"	"Pacoima"
-"14"	"Porter Ranch"
-"13"	"Compton"
-"13"	"Gramercy Park"
-"13"	"Harbor City"
-"13"	"Sierra Madre"
-"13"	"Sunland"
-"12"	"Castaic Canyons"
-"12"	"South San Gabriel"
-"11"	"Avocado Heights"
-"11"	"San Marino"
-"10"	"Baldwin Park"
-"10"	"Palos Verdes Estates"
-"10"	"South Whittier"
-"9"	"North El Monte"
-"9"	"Paramount"
-"9"	"South El Monte"
-"9"	"Westlake Village"
-"9"	"Westmont"
-"8"	"Green Meadows"
-"8"	"Griffith Park"
-"8"	"La Puente"
-"8"	"Mayflower Village"
-"8"	"Sepulveda Basin"
-"7"	"Broadway-Manchester"
-"7"	"Castaic"
-"7"	"Ramona"
-"7"	"San Fernando"
-"7"	"West Puente Valley"
-"7"	"Wilmington"
-"6"	"Bradbury"
-"6"	"Central-Alameda"
-"6"	"Hawaiian Gardens"
-"6"	"Manchester Square"
-"5"	"Florence"
-"5"	"South Park"
-"5"	"Sun Village"
-"5"	"Unincorporated Santa Susana Mountains"
-"5"	"Val Verde"
-"5"	"Valinda"
-"5"	"Watts"
-"4"	"Acton"
-"4"	"Alondra Park"
-"4"	"Arleta"
-"4"	"Chesterfield Square"
-"4"	"Huntington Park"
-"4"	"Rolling Hills Estates"
-"4"	"San Pasqual"
-"4"	"Santa Fe Springs"
-"4"	"Southeast Antelope Valley"
-"4"	"Universal City"
-"4"	"Vermont Vista"
-"4"	"Vermont-Slauson"
-"3"	"Athens"
-"3"	"Bell"
-"3"	"Charter Oak"
-"3"	"East La Mirada"
-"3"	"Florence-Firestone"
-"3"	"Irwindale"
-"3"	"Rancho Dominguez"
-"3"	"Tujunga Canyons"
-"3"	"Vermont Knolls"
-"3"	"Willowbrook"
-"2"	"Artesia"
-"2"	"Citrus"
-"2"	"Commerce"
-"2"	"Green Valley"
-"2"	"Lake View Terrace"
-"2"	"Lennox"
-"2"	"Mission Hills"
-"2"	"North Whittier"
-"2"	"Northeast Antelope Valley"
-"2"	"Northwest Palmdale"
-"2"	"Rolling Hills"
-"1"	"Angeles Crest"
-"1"	"Harvard Park"
-"1"	"Hasley Canyon"
-"1"	"Lake Hughes"
-"1"	"Lopez/Kagel Canyons"
-"1"	"Northwest Antelope Valley"
-"1"	"Quartz Hill"
-"1"	"Ridge Route"
-"1"	"South San Jose Hills"
-"1"	"Vernon"
-"1"	"West Compton"
-"1"	"West Whittier-Los Nietos"*/
-```
-
-I forgot about Venice, Santa Monica and Long Beach.  It makes sense that beach front properties would have move listings.
-
-## 2. We can look at the number of reservations per listing per neighborhood
-
-I choose to look at this because I have dates for this.  What I want to do is group the reservations of properties that are no available (false), and match them with the neighborhoods they are in.  In the process, I need to match the availability of a listing_id with the detailed_review listing_id and then match the corresponding detailed_review id with a detailed_listing id and its corresponding neighborhood.
-
-```sql
-WITH 
-	reviews_of_listings
+WITH
+	count_bookings_listing
 AS (
-SELECT 
-	calendar.listing_id temp_id,
-	calendar.available available,
-	detailed_reviews.listing_id listing_id,
-	detailed_reviews.id id,
-	COUNT(calendar.available) counter
+SELECT
+	COUNT(listing_id) number_list_month,
+	listing_id,
+	strftime('%m', date) month
 FROM 
 	calendar
-JOIN
-	detailed_reviews
-ON 
-	 (detailed_reviews.listing_id = calendar.listing_id) AND (calendar.available LIKE 'f')
-GROUP BY detailed_reviews.id
+WHERE 
+	available LIKE 'f'
+GROUP BY listing_id, strftime('%m', date)
 )
 
 SELECT 
-	reviews_of_listings.id,
-	detailed_listings.id,
-	detailed_listings.neighbourhood,
-	SUM(reviews_of_listings.counter) neighbourhood_count
-FROM
-	reviews_of_listings
-JOIN 
-	detailed_listings
+	MAX(total_booked_days_neighbourhood_month) max_days_booked_per_month,
+	month,
+	neighbourhood
+FROM 
+(
+SELECT 
+	sum(b.number_list_month) total_booked_days_neighbourhood_month,
+	b.month,
+	a.neighbourhood
+FROM 
+	summary_listings a
+JOIN
+	count_bookings_listing b
 ON
-	detailed_listings.id = reviews_of_listings.id
-GROUP BY
-	detailed_listings.neighbourhood
-ORDER BY neighbourhood_count DESC
+	b.listing_id = a.id
+WHERE a.neighbourhood NOT IN ('Venice', 'Hollywood')
+GROUP BY a.neighbourhood, b.month
+ORDER BY b.month ASC, total_booked_days_neighbourhood_month DESC
+) 
+GROUP BY month
+ORDER BY max_days_booked_per_month
 
-/*results:
-""	"1585"
-"Mid-Wilshire"	"802"
-"West Hollywood"	"512"
-"Santa Monica"	"485"
-"Los Feliz"	"435"
-"Brentwood"	"365"
-"Silver Lake"	"352"
-"Long Beach"	"342"
-"Hollywood Hills"	"311"
-"Venice"	"311"
-"Carson"	"277"
-"Elysian Valley"	"239"
-"Hollywood"	"234"
-"San Gabriel"	"194"
-"Pasadena"	"186"
-"East Hollywood"	"148"
-"Downtown"	"120"
-"Laurel Canyon"	"101"
-"Culver City"	"96"
-"Lincoln Heights"	"94"
-"Altadena"	"90"
-"Echo Park"	"90"
-"Westside"	"87"
-"Sherman Oaks"	"68"
-"El Sereno"	"67"
-"Studio City"	"50"
-"Westwood"	"48"
-"Cahuenga Pass"	"41"
-"Northridge"	"38"
-"West Adams"	"33"
-"Highland Park"	"21"
-"South LA"	"20"
-"Van Nuys"	"16"
-"Mar Vista"	"5"
-"Westlake"	"2"*/
+/*"12596"	"09"	"Long Beach"
+"13149"	"10"	"Long Beach"
+"13565"	"07"	"Santa Monica"
+"14324"	"06"	"Santa Monica"
+"14938"	"08"	"Long Beach"
+"15275"	"02"	"Downtown"
+"16400"	"04"	"Downtown"
+"16615"	"11"	"Downtown"
+"16939"	"01"	"Downtown"
+"16972"	"03"	"Downtown"
+"17003"	"12"	"Downtown"
+"17838"	"05"	"Long Beach"*/
 ```
 
-Surprisingly, perhaps Mid-Wilshire had the most reviews.  Mid-Wilshire however is a pretty active area close to Hollywood, Santa Monica and Downtown.  Next up is unsurprisingly, West Hollywood, and of course all these expensive, hip areas follow.
+I took out Venice and Hollywood since those were the top two areas that received the most booked days.
 
-## 3. We can look at the reviews per neighborhood. 
-
-This is complicated.  We could look at:
-
-# 3.1. What percentage of listings have reviews per neighborhood.
-
-Since we are not using Python in this exercise, I don't think I need to chart anything to weigh the listings.  For this question popular is synonymous with "active".  
-
-# 3.2. But not all reviews are equal. 
-
-We could average the reviews that do exist (mean) or we can find the meridian.  Since this exercise is only to use SQL, I think that finding the mean of the reviews that do exist is probably good enough. 
-
-## 4. The last way is the most complicated.  We could find the average price of the property that is rented out weighted by the number of rentals for that property.
-
-For example if a neighborhood has 3 properties, with one property not rented out, one property rented once at $120 and one property rented twice at $150, the average would be ($100 + $150 + $150) / 3 = $140.  I would throw out the property that is not rented out since we are not asking for the quality of the neighborhood only the most popular.  The most "popular" neighborhood would have the highest average price since in the economic sense, people "vote" with their dollars.  This last way might be the least relevant to answer this question but I will try to do it.
 
 # 3.  What is the cheapest or busiest time of year to go to your city?
 
@@ -492,6 +182,3 @@ mon      av      sum_price       count_price
 "10"	"205"	"122547906"	"595990"*/
 ```
 This confirms that in May there is less reviewed properties but June has more (maybe people getting a jump on the summer).  Surprisingly Dec has less reviews, but that number is higher in Aug.  Oct has the most reviews, and that's also surprising... although it may not be if people are using Oct to travel for work.  I have no idea why people are renting.  This data needs additional information to be made sense of.
-
-
-Popular neighbourhood by bookings by month
