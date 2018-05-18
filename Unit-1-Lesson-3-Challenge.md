@@ -95,3 +95,5 @@ The bottom two histograms show a valley where the mean is.  For these the median
 I separated this histogram because its scale is wildly different, in part, due to the significantly larger number of publications.  If I compared this histogram with all the other histograms then the other histograms would barely register.  For this publication, it seems that as an institute, it is able to maintain a stable price, where the mean and median are fairly close to one another.  This publication also has the largest amount of discarded data with values in the 100,000s.
 
 ![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/plos_histv2.png)
+
+I suppose for the challenge, we might be able to calculate the price per subject area by identifying keywords of the subject area and filtering the dataset by those keywords.  Since I only cleaned enough to do the assignment for the top 5 journals I am not going to do the challenge.
