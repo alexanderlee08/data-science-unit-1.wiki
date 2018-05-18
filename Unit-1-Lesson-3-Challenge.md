@@ -92,6 +92,6 @@ The bottom two histograms show a valley where the mean is.  For these the median
 
 ![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/4_histv5.png)
 
-I separated this histogram because its scale is wildly different, in part, due to the significantly larger number of publications.  If I compared this histogram with all the other histograms then the other histograms would barely register.  For this publication, it seems that as an institute, it is able to maintain the price.  This publication also has the largest amount of discarded data with values in the 100,000s.
+I separated this histogram because its scale is wildly different, in part, due to the significantly larger number of publications.  If I compared this histogram with all the other histograms then the other histograms would barely register.  For this publication, it seems that as an institute, it is able to maintain a stable price, where the mean and median are fairly close to one another.  This publication also has the largest amount of discarded data with values in the 100,000s.
 
 ![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/plos_histv2.png)
