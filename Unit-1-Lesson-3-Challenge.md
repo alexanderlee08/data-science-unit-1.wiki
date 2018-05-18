@@ -67,7 +67,8 @@ To find the top 5 journals I used this statement:
 df['Journal title'].value_counts()
 
 #result:
-plos one 207                                                                                                                     aids 75 
+plos one 207
+aids 75 
 proceedings of the national academy of sciences 33
 neuroimage 33
 nucleic acids research 29
