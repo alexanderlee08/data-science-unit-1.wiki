@@ -3,73 +3,95 @@ I had to first change the encoding to 'latin'.  I then took the non-digit symbol
 To clean the journal titles I sorted them alphabetically, and then tried to find duplicate names.  Below is the code I used to suss out the top five journals.
 
 ```python
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
-get_ipython().run_line_magic('matplotlib', 'inline')
+plt.figure(figsize=(10, 5))
 
-iter_csv = pd.read_csv('Google Drive/Python/WELLCOME_APCspend2013_forThinkful.csv', chunksize=1000, encoding='latin1')
-df = pd.concat([chunk for chunk in iter_csv])
+pnas = df[df['Journal title'] == 'proceedings of the national academy of sciences']
+pnas['cost'] = pnas.cost.astype(float)
+pnas_cost = pnas[pnas['cost'] < 9900]['cost']
+pnas_std = np.std(pnas_cost, axis=0)
+pnas_mean = np.mean(pnas_cost)
+pnas_median = np.median(pnas_cost)
 
-def ismoney(x):
-    if (str(x).isdigit() or (x == '.')):
-        return x
+plt.subplot(2, 2, 1)
+plt.xlim(0, 3000)
+plt.ylim(0, 20)
+plt.hist(pnas_cost, bins=5, color='red') 
+plt.axvline(x=pnas_mean, color='b')
+plt.axvline(x=(pnas_median), color='g')
+plt.axvline(x=(pnas_mean + pnas_std), color='b', linestyle='--')
+plt.axvline(x=(pnas_mean - pnas_std), color='b', linestyle='--')
 
-df['cost'] = df['COST (£) charged to Wellcome (inc VAT when charged)'].apply(lambda x: ''.join(list(filter(ismoney, str(x)))))
+ni = df[df['Journal title'] == 'neuroimage']
+ni['cost'] = ni.cost.astype(float)
+ni_cost = ni['cost']
+ni_std = np.std(ni_cost, axis=0)
+ni_mean = np.mean(ni_cost)
+ni_median = np.median(ni_cost)
+
+plt.subplot(2, 2, 2)
+plt.xlim(0, 2700)
+plt.ylim(0, 20)
+plt.hist(ni_cost, bins=5, color='red') 
+plt.axvline(x=ni_mean, color='b')
+plt.axvline(x=(ni_median), color='g')
+plt.axvline(x=(ni_mean + ni_std), color='b', linestyle='--')
+plt.axvline(x=(ni_mean - ni_std), color='b', linestyle='--')
+
+nar = df[df['Journal title'] == 'nucleic acids research']
+nar['cost'] = nar.cost.astype(float)
+nar_cost = nar['cost']
+nar_std = np.std(nar_cost, axis=0)
+nar_mean = np.mean(nar_cost)
+nar_median = np.median(nar_cost)
+
+plt.subplot(2, 2, 3)
+plt.xlim(0, 2700)
+plt.ylim(0, 20)
+plt.hist(nar_cost, bins=5, color='red') 
+plt.axvline(x=nar_mean, color='b')
+plt.axvline(x=(nar_median), color='g')
+plt.axvline(x=(nar_mean + nar_std), color='b', linestyle='--')
+plt.axvline(x=(nar_mean - nar_std), color='b', linestyle='--')
+
+aids = df[df['Journal title'] == 'aids']
+aids['cost'] = aids.cost.astype(float)
+aids_cost = aids['cost']
+aids_std = np.std(aids_cost, axis=0)
+aids_mean = np.mean(aids_cost)
+aids_median = np.median(aids_cost)
+
+plt.subplot(2, 2, 4)
+plt.xlim(0, 2700)
+plt.ylim(0, 20)
+plt.hist(aids_cost, bins=5, color='red') 
+plt.axvline(x=aids_mean, color='b')
+plt.axvline(x=(aids_median), color='g')
+plt.axvline(x=(aids_mean + aids_std), color='b', linestyle='--')
+plt.axvline(x=(aids_mean - aids_std), color='b', linestyle='--')
+
+plt.show()
+
+plos_one = df[df['Journal title'] == 'plos one']
+plos_one['cost'] = plos_one.cost.astype(float)
+plos_one_cost = plos_one[plos_one['cost'] < 25000]['cost']
+plos_one_std = np.std(plos_one_cost, axis=0)
+plos_one_mean = np.mean(plos_one_cost)
+plos_one_mean = np.mean(plos_one_cost)
+plos_one_median = np.median(plos_one_cost)
+
+plt.subplot(1, 1, 1)
+plt.xlim(0, 2700)
+plt.hist(plos_one_cost, bins=5, color='red') 
+plt.axvline(x=plos_one_mean, color='b')
+plt.axvline(x=(plos_one_median), color='g')
+plt.axvline(x=(plos_one_mean + plos_one_std), color='b', linestyle='--')
+plt.axvline(x=(plos_one_mean - plos_one_std), color='b', linestyle='--')
+plt.show()
 ```
+The bottom two histograms show a valley where the mean is.  For these the median is a better determiner of the average.  This may be due to the economics, new management or a change in the the cost of doing research.
 
-This is the series of str_replace statements I used to clean the journal titles.
+![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/4_histv5.png)
 
-```python
-df['Journal title'] = df['Journal title'].str.lower()
-df['Journal title'] = df['Journal title'].str.strip()
-df['Journal title'] = df['Journal title'].str.replace('journal of', '')
-df['Journal title'] = df['Journal title'].str.replace('aids uk', 'aids')
-df['Journal title'] = df['Journal title'].str.replace('aids journal', 'aids')
-df['Journal title'] = df['Journal title'].str.replace('acquired immune deficiency syndromes', 'aids')
-df['Journal title'] = df['Journal title'].str.replace('acs chemical biology', 'aids')
-df['Journal title'] = df['Journal title'].str.replace('med chem', 'medicinal chemistry')
-df['Journal title'] = df['Journal title'].str.replace('biological chemistry', 'acs chemical biology')
-df['Journal title'] = df['Journal title'].str.replace('&', 'and')
-df['Journal title'] = df['Journal title'].str.replace('autism and development disorders', 'autism and developmental disorders')
-df['Journal title'] = df['Journal title'].str.replace('biol chem.', 'biol chemistry')
-df['Journal title'] = df['Journal title'].str.replace('cell sci.', 'cell science')
-df['Journal title'] = df['Journal title'].str.replace('medicinal chemistry.', 'medicinal chemistry')
-df['Journal title'] = df['Journal title'].str.replace('  ', ' ')
-df['Journal title'] = df['Journal title'].str.replace('the  aids', 'aids')
-df['Journal title'] = df['Journal title'].str.replace('neurolmage', 'neuroimage')
-df['Journal title'] = df['Journal title'].str.replace('nucleic acid research', 'nucleic acids research')
-df['Journal title'] = df['Journal title'].str.replace('plosone', 'plos one')
-df['Journal title'] = df['Journal title'].str.replace('pnas', 'proceedings of the national academy of sciences')
-df['Journal title'] = df['Journal title'].str.replace('proc natl acad sci u s a.', 'pnas')
-df['Journal title'] = df['Journal title'].str.replace('pnas (pnas)', 'pnas')
-df['Journal title'] = df['Journal title'].str.replace('pnas of the united states of america', 'pnas')
-df['Journal title'] = df['Journal title'].str.replace('pnas of the usa', 'pnas')
-df['Journal title'] = df['Journal title'].str.replace('pnas usa', 'pnas')
-df['Journal title'] = df['Journal title'].str.replace('pnas \(pnas of the united states of america', 'pnas')
-df['Journal title'] = df['Journal title'].str.replace('pnas (pnas)', 'pnas')
-df['Journal title'] = df['Journal title'].str.replace('pnas pnas\)', 'pnas')
-df['Journal title'] = df['Journal title'].str.replace('pnas \(pnas', 'pnas')
-df['Journal title'] = df['Journal title'].str.replace('pnas\)', 'pnas')
-df['Journal title'] = df['Journal title'].str.replace('plos 1', 'plos one')
-df['Journal title'] = df['Journal title'].str.replace('acs chemical biology', 'acs chemical biology')
-df['Journal title'] = df['Journal title'].str.replace('the acs chemical biology', 'acs chemical biology')
-df['Journal title'] = df['Journal title'].str.replace('proceedings of the national academy of sciences of the united states of america', 'proceedings of the national academy of sciences')
-df['Journal title'] = df['Journal title'].str.replace('proceedings of the national academy of sciences \(proceedings of the national academy of sciences of the united states of america', 'proceedings of the national academy of sciences')
-df['Journal title'] = df['Journal title'].str.replace('proceddings of the national academy of sciences of usa', 'proceedings of the national academy of sciences')
-df['Journal title'] = df['Journal title'].str.replace('acquired immune deficiency syndroms \(jaids\)', 'aids')
-```
+I separated this histogram because its scale is wildly different, in part, due to the significantly larger number of publications.  If I compared this histogram with all the other histograms then the other histograms would barely register.  For this publication, it seems that as an institute, it is able to maintain the price.  This publication also has the largest amount of discarded data with values in the 100,000s.
 
-To find the top 5 journals I used this statement:
-
-```python
-df['Journal title'].value_counts()
-
-#result:
-plos one 207
-aids 75 
-proceedings of the national academy of sciences 33
-neuroimage 33
-nucleic acids research 29
-```
+![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/plos_histv2.png)
