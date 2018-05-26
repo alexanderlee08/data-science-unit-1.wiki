@@ -131,5 +131,5 @@ ax1.set(title='Difference between Original and Expansion', xlabel='Difference in
 fig.tight_layout()
 plt.show()
 ```
-![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/unit1%20capstone_dif%20and%20comparison.png)
+![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/unit1%20capstone_dif%20and%20comparisonv2.png)
 
