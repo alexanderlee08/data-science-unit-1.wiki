@@ -133,3 +133,6 @@ plt.show()
 ```
 ![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/unit1%20capstone_dif%20and%20comparisonv2.png)
 
+This is interesting.  It appears that the original and the expansion have about the same distribution and values, with a slight skew towards the right -- after all, the trend would be to make an expansion for popular games?
+
+To compare them better, let's narrow the criteria.  We are interested in what makes a good expansion.  So let's compare highly rated originals and see if there is a correlation with highly rated expansions.
