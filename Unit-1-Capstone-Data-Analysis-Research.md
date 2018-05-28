@@ -179,7 +179,7 @@ ax.set(title = 'Comparison of mean weight vs mean ratings', xlabel = 'Difference
 plt.xticks([1, 2], ['Mean Weight', 'Mean Rating'])
 ```
 
-![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/unit1%20capstone_boxplot%20mean%20weight%20vs%20mean%20difference.png)
+![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/uni1%20capstone_diff%20weight%20and%20comparison%20v2.png)
 
 Since the difference is the original from the expansions, there is a group of expansions that are better than the original and also harder than the original.  Are both both groups have the same members?  We can plot them to see their distribution.
 
