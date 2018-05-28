@@ -184,11 +184,32 @@ plt.xticks([1, 2], ['Mean Weight', 'Mean Rating'])
 Since the difference is the original from the expansions, there is a group of expansions that are better than the original and also harder than the original.  Are both both groups have the same members?  We can plot them to see their distribution.
 
 ```python
-plt.scatter(exp_nomissing['mean.weight.dif'], exp_nomissing['mean.dif'])
+plot = sns.jointplot(x='mean.weight.dif', y='mean.dif', data=exp_nomissing, kind='reg',
+                  joint_kws={'line_kws':{'color':'cyan'}}) 
 plt.ylabel('Mean Rating')
 plt.xlabel('Mean Weight')
-plt.title('Scatter Plot of the difference of Mean Rating vs the difference of Mean Weight')
+plt.axhline(y=exp_nomissing['mean.dif'].mean(), linewidth=2, color='k')
+plt.axhline(y=exp_nomissing['mean.dif'].mean() - exp_nomissing['mean.dif'].std(ddof=1), linewidth=1, color='k', ls='--')
+plt.axhline(y=exp_nomissing['mean.dif'].mean() + exp_nomissing['mean.dif'].std(ddof=1), linewidth=1, color='k', ls='--')
+plt.axvline(x=exp_nomissing['mean.weight.dif'].mean(), linewidth=2, color='k')
+plt.axvline(x=exp_nomissing['mean.weight.dif'].mean() - exp_nomissing['mean.weight.dif'].std(ddof=1), linewidth=1, color='k', ls='--')
+plt.axvline(x=exp_nomissing['mean.weight.dif'].mean() + exp_nomissing['mean.weight.dif'].std(ddof=1), linewidth=1, color='k', ls='--')
+plt.title('Scatter Plot of the difference of Mean Rating vs the difference of Mean Weight', y=1.24)
+plt.show()
 ```
 
-![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/unit1%20capstone_scatter%20dif%20weight%20and%20mean.png)
+![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/unit1%20capstone_scatter%20dif%20weight%20and%20mean%20v2.png)
 
+From this we see that most expansions are not rated higher than the original, but of those that do, there is a slight majority that are easier than the original.  I put in the mean lines and the first standard deviation so we can get good sense of where most of the relationships lie.
+
+Before we propose a hypothesis, it may be 
+
+From the pearsonr results, we see that there is a weak correlation between weights and ratings between originals and their expansions but this correlation is significant as attested to by the very low p value.  
+
+From the regression line in cyan we can see that if the original is rated higher than the expansion, most likely it is also harder than the expansion.  If the expansion is harder than the original, most likely it will rate higher than the original.
+
+To test this hypothesis we can take an existing game and its expansion that are rated close to the same difficulty and rating.  We can change the difficulty of the expansion to make it easier, harder and keep it the same.  We should have players who have not played the game or its expansion randomly assigned to play one of the three versions.  We can then have them play the game without the expansion, rate it and then play the game with the expansion and then rate the expansion.
+
+We would expect to see that the harder version of the expansion is rated higher than the easier with the easier expansion rated lower than the normal expansion.
+
+If this is the case, when designing expansions, we should always make the expansion harder than the existing game, since that suggests there is leeway for improving re-playability for a boardgame.
