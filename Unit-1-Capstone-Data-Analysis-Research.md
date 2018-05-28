@@ -141,5 +141,54 @@ plt.show()
 ```
 ![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/unit1%20capstone_dif%20and%20comparisonv2.png)
 
-This is interesting.  It appears that the original and the expansion have about the same distribution and values, with a slight skew towards the right -- after all, the trend would be to make an expansion for popular games?
+This is interesting.  It appears that the original and the expansion have about the same distribution and values as far as rating goes, with a slight skew towards the right -- after all, the trend would be to make an expansion for popular games?
+
+How does this compare with difficulty?
+
+```python
+fig, (ax0, ax1) = plt.subplots(ncols=2, figsize=(10, 5))
+
+ax0.hist(exp_nomissing['stats.averageweight'], 100, histtype='stepfilled', facecolor='b', alpha=0.25, label = 'Original Average Weight')
+ax0.set(title='Comparison of Game and Expansion', xlabel='Average Weights', ylabel='Number at each Weight')
+ax0.hist(exp_nomissing['expan.weight'], 100, histtype='stepfilled', facecolor='r', alpha=0.25, label='Expansion Average Weight')
+ax0.legend(loc='upper left', shadow=True)
+
+# Create a histogram by providing the bin edges (unequally spaced).
+#bins = [100, 150, 180, 195, 205, 220, 250, 300]
+ax1.hist(exp_nomissing['mean.dif'], 100, histtype='stepfilled', rwidth=0.8)
+ax1.set(title='Difference between Original and Expansion Weights', xlabel='Difference in Weights', ylabel='Number at each Weight')
+
+fig.tight_layout()
+plt.show()
+```
+
+![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/unit1%20capstone_dif%20and%20comparisonv3.png)
+
+What we see here is really interesting.  We see that there are many originals that exceed their expansions in terms of difficulty.  But in general most of the expansions are more difficult than their original.  But when it comes to the difference in weight, we have the same distribution but not the same tail.
+
+Since the difference in rating has to do with how much better the original is to the expansions, it's no surprise that there are many originals that are rated far above the expansions.  Taking another look, we can compare the difference in mean weight with the difference in mean rating.
+
+```python
+bpdata = [exp_nomissing['mean.weight.dif'], exp_nomissing['mean.dif']]
+
+mpl_fig = plt.figure()
+ax = mpl_fig.add_subplot(111)
+
+ax.boxplot(bpdata)
+ax.set(title = 'Comparison of mean weight vs mean ratings', xlabel = 'Difference as Original Minus Expansion(s)', ylabel = 'Mean Differences')
+plt.xticks([1, 2], ['Mean Weight', 'Mean Rating'])
+```
+
+![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/unit1%20capstone_boxplot%20mean%20weight%20vs%20mean%20difference.png)
+
+Since the difference is the original from the expansions, there is a group of expansions that are better than the original and also harder than the original.  Are both both groups have the same members?  We can plot them to see their distribution.
+
+```python
+plt.scatter(exp_nomissing['mean.weight.dif'], exp_nomissing['mean.dif'])
+plt.ylabel('Mean Rating')
+plt.xlabel('Mean Weight')
+plt.title('Scatter Plot of the difference of Mean Rating vs the difference of Mean Weight')
+```
+
+![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/unit1%20capstone_scatter%20dif%20weight%20and%20mean.png)
 
