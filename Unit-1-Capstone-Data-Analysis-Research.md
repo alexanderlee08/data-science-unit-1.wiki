@@ -97,7 +97,9 @@ Some questions to ask:
 1. Do expansions do better than the original game?
 2. What aspects make an expansion better or worse?
 
-Presumably, the expansions will do worse than the original game.
+Presumably, the expansions will do worse than the original game.  Since weights are the variable that make the original games better, let's take a look at that aspect in particular.
+
+3. Do weights play a role in the higher ratings of the expansions? 
 
 ```python
 import pandas as pd
@@ -118,6 +120,12 @@ for x in range(0, len(exp)):
         #here I add the expansion mean to the relevant game.
         exp.iloc[x, exp.columns.get_loc('expan.mean')] = float(df[df['details.name'].isin(exp.iloc[x]['attributes.boardgameexpansion'].split(','))]['stats.average'].mean())
 
+#Now we make a copy without NA of the expansion and originals, with columns for the expansion weights, the expansions rating and the differences between the two measures.
+exp_nomissing = exp
+exp_nomissing['mean.dif'] = exp_nomissing.apply(lambda x: float(x['stats.average']) - float(x['expan.mean']), axis=1)
+exp_nomissing['mean.weight.dif'] = exp_nomissing.apply(lambda x: float(x['stats.averageweight']) - float(x['expan.weight']), axis=1)
+exp_nomissing = exp.dropna(subset = ['expan.mean', 'mean.dif', 'stats.average'])
+
 #Creating the initial chart...
 fig, (ax0, ax1) = plt.subplots(ncols=2, figsize=(10, 5))
 
@@ -135,4 +143,3 @@ plt.show()
 
 This is interesting.  It appears that the original and the expansion have about the same distribution and values, with a slight skew towards the right -- after all, the trend would be to make an expansion for popular games?
 
-To compare them better, let's narrow the criteria.  We are interested in what makes a good expansion.  So let's compare highly rated originals and see if there is a correlation with highly rated expansions.
