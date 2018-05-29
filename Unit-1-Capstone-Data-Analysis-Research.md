@@ -1,6 +1,6 @@
 # The Data Set
 
-For this research I picked: https://www.kaggle.com/gabrio/board-games-dataset-exploratory-analysis which is a dataset of boardgames.  The data set was constructed with the question of finding what combination of aspects correlate with a highly rated boardgame.
+For this research I picked: https://www.kaggle.com/gabrio/board-games-dataset-exploratory-analysis which is a dataset of board games.  The data set was constructed with the question of finding what combination of aspects correlate with a highly rated board game.
 
 A glance at the information available shows many detailed columns many of which are NAN.  There are 90400 entries and 81 columns.  Much of this data isn't going to be relevant to the study.
 
@@ -94,7 +94,7 @@ There were previous examinations of the data, one of which was done fairly well 
 
 # Examining the Data
 
-I study I decided to look into expansions.  I decide to not look at games with less than 5 ratings, and games that have a rating of 0.  I also want to compare the expansions with the game in question.  Since some games have multiple expansions, in those cases I decide to compare the mean of those expansions with the average stats of the original game.
+Based on the previous study, I decided to look into expansions.  I decide to not look at games with less than 5 ratings, and games that have a rating of 0.  I also want to compare the expansions with the game in question.  Since some games have multiple expansions, in those cases I decide to compare the mean of those expansions with the average stats of the original game.
 
 The relevant columns will be the name of the game (detail.name), the average rating (stats.average), the difficulty/weight of the game (stats.averageweight), and the number of ratings (stats.usersrated).
 
@@ -110,6 +110,8 @@ As weightier games are the variable that correlate with higher ratings, let's ta
 3. Do weights play a role in the higher ratings of the expansions? 
 
 To answer this question, we first need to compare the weights of the original with the weights of their expansion.  Since it makes no sense to compare the weights of expansions with an arbitrary original, we first need to match the mean of the expansions with the original and then see if there is any difference.  Since the two variables we are comparing are the weights and their rating we will do this comparison first with the rating and then with the weights.
+
+Pairing the dataset down in this way will present us with only 9423 games to look at, about 10% of the original dataset.  While this is still more board games than any single human can be intimately familiar with, the results of this study will be skewed towards the kinds of board games that the kind of users of this website BoardGameGeek will favor.  As the website name suggests, these geeks may like board games that appeal to enthusiasts (such as games with extreme difficulty) which may have a different appeal than the causal board game player.
 
 ```python
 import pandas as pd
@@ -228,4 +230,4 @@ We can then have them play the game without the expansion, rate it and then play
 
 We would expect to see that the harder version of the expansion is rated higher than the easier version with the easier expansion rated lower than the normal expansion.  The ratings should follow the scatter plot and the regression line.
 
-If this is the case, when designing expansions, game makers should always make the expansion harder than the existing game, since that suggests that harder games are more enjoyable and provide more opportunity for improving re-playability for a boardgame.
+If this is the case, when designing expansions, game makers should always make the expansion harder than the existing game, since that suggests that harder games are more enjoyable and provide more opportunity for improving re-playability for a board game.
