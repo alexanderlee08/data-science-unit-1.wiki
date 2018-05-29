@@ -111,6 +111,7 @@ As weightier games are the variable that correlate with higher ratings, let's ta
 
 To answer this question, we first need to compare the weights of the original with the weights of their expansion.  Since it makes no sense to compare the weights of expansions with an arbitrary original, we first need to match the mean of the expansions with the original and then see if there is any difference.  Since the two variables we are comparing are the weights and their rating we will do this comparison first with the rating and then with the weights.
 
+### Note on this study:
 Pairing the dataset down in this way will present us with only 9423 games to look at, about 10% of the original dataset.  While this is still more board games than any single human can be intimately familiar with, the results of this study will be skewed towards the kinds of board games that the kind of users of this website BoardGameGeek will favor.  As the website name suggests, these geeks may like board games that appeal to enthusiasts (such as games with extreme difficulty) which may have a different appeal than the causal board game player.
 
 ```python
@@ -147,11 +148,11 @@ fig.tight_layout()
 plt.show()
 ```
 
-The left chart compares the ratings of the originals with the expansions.  The right chart shows the distribution of the difference in rating between the original and the expansion. Since the difference is taken form the original, ratings that are negative have expansions that rate higher than the original.  Ratings that are positive have originals that rate higher than the expansion.
+The left chart compares the ratings of the originals with the expansions.  The right chart shows the distribution of the difference in rating between the original and the expansion. Since the difference is calculated from the original, ratings that are negative have expansions that rate higher than the original.  Ratings that are positive have originals that rate higher than the expansion.
 
 ![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/unit1%20capstone_dif%20and%20comparisonv2.png)
 
-This is interesting.  As seen on the left chart, the original and the expansions have about the same distribution and values as far as rating goes.  It looks like the color for the originals overlap the color for the expansion.  When we turn to the right chart, this overlap is visible as a slight skew in the distribution of their difference towards the right of zero.  We also see that there is a longer tail on the right of zero than left of zero.
+This is interesting.  As seen on the left chart, the original and the expansions have about the same distribution and values as far as rating goes, which means that in general people who liked the original will probably like the expansion, although it may be slightly less.  The color for the originals also overlap the color for the expansion.  When we turn to the right chart, this overlap is visible as a slight skew in the distribution of their difference towards the right of zero.  We also see that there is a longer tail on the right of zero than left of zero.
 
 How does this compare with difficulty?
 
@@ -178,9 +179,9 @@ plt.show()
 
 What we see here is really interesting but also expected.  We see that there are many originals that exceed their expansions in terms of difficulty.  But in general most of the expansions are more difficult than their original.  yet when it comes to the difference in weight, we have the same distribution but not the same tail.
 
-Since the difference in rating has to do with how much better the original is to the expansions, it's no surprise that there are many originals that are rated far above the expansions.  Taking another look, we can compare the difference in mean weight with the difference in mean rating.  
+Since the difference in rating has to do with how much better the original is to the expansions, it's no surprise that there are many originals that are rated far above the expansions.  Both right charts appear to have a greater volume to the right of zero.  Taking another look, we can compare the difference in mean weight with the difference in mean rating.  
 
-I would expect to see that a skew towards the higher positives, showing that there are more originals that have a higher rating and a higher weight than expansions with a higher rating and a higher weight.  (Again, the expansion values exceeding the original will be negative.)
+I would expect to see that a skew towards the positives, showing that there are more originals that have a higher rating and a higher weight than expansions with a higher rating and a higher weight.  (Again, the expansion values exceeding the original will be negative.)
 
 ```python
 bpdata = [exp_nomissing['mean.weight.dif'], exp_nomissing['mean.dif']]
@@ -195,9 +196,9 @@ plt.xticks([1, 2], ['Mean Weight', 'Mean Rating'])
 
 ![](https://github.com/alexanderlee08/data-science-unit-1/blob/master/unit1%20capstone_boxplot%20mean%20weight%20vs%20mean%20difference.png)
 
-Since the difference is the original from the expansions, there is a group of expansions that are better than the original and also harder than the original.  Are both both groups have the same members?  Are the higher rated expansions also harder than their originals?
+Since the difference is the original from the expansions, negative numbers mean that the expansions are rated higher.  From the original study, we might assume that the negative numbers on both boxplots correlate with the same members.  But we do not know.  We need another chart to see if the negative numbers belong to the same members.
 
-We can plot them in a scatter chart to see their distribution.
+We can plot them in a scatter chart to see their relationship.
 
 ```python
 plot = sns.jointplot(x='mean.weight.dif', y='mean.dif', data=exp_nomissing, kind='reg',
@@ -218,15 +219,21 @@ plt.show()
 
 I add the mean and the standard deviations for both rating and weight so we can see the distribution.  Of course, there are many more higher rated and harder originals than expansions, but it appears that the expansions that are rated higher are also harder.  They are the same members.  
 
-From the pearsonr results, we see that there is a weak correlation between weights and ratings between originals and their expansions but this correlation is significant as attested to by the very low p value.  
+From the pearsonr results, we see that there is a weak correlation between weights and ratings between originals and their expansions but this correlation is significant as attested by the very low p value.  
 
 I also add in cyan a regression line so show the correlation between difficulty and rating.  It is a positive correlation as rating and weight are directly proportional. 
+
+Now we should test this hypothesis.
 
 # The Experiment
 
 To test this hypothesis we can take a series of existing games and their expansions that are rated close to the same difficulty and rating.  We can change the difficulty of the expansion to make it easier, harder and keep it the same.  For the test, we should have players who have not played the game or its expansion assigned by experience to play one of the three versions. Players who have not played many of this kind of game should be paired against players who are equally inexperienced.  Players that are moderately experienced should be paired with players who are also moderately experienced.  Players who are very experienced should be paired with players who are very experienced.  This way, stronger players will not ruin the game for weaker players.
 
+We should also evenly distribute the players by experience among the three levels of difficulties so that there are very experienced players playing all three levels of difficulty, moderately experienced players playing all three levels of difficulty and inexperienced players playing all three levels of difficulty.
+
 We can then have them play the game without the expansion, rate it and then play the game with the expansion and then rate the expansion.
+
+Doing this even spread actually goes beyond the dataset because the dataset does not contain information about the experience levels of the players rating the games and their expansions.  But assuming that the players rating games on BoardGameGeeks is evenly distributed, we should see the same directly proportional results:
 
 We would expect to see that the harder version of the expansion is rated higher than the easier version with the easier expansion rated lower than the normal expansion.  The ratings should follow the scatter plot and the regression line.
 
