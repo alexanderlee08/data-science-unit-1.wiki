@@ -237,4 +237,6 @@ Doing this even spread actually goes beyond the dataset because the dataset does
 
 We would expect to see that the harder version of the expansion is rated higher than the easier version with the easier expansion rated lower than the normal expansion.  The ratings should follow the scatter plot and the regression line.
 
-If this is the case, when designing expansions, game makers should always make the expansion harder than the existing game, since that suggests that harder games are more enjoyable and provide more opportunity for improving re-playability for a board game.
+As an additional thought, we have also not examined if there is a correlation between types of games (dice vs cards vs fantasy), their weights and ratings.  Since this dataset is for all types, given time and funding it may be advisable to find a variety of board games to test this hypothesis out on, to see if it is universal since this dataset was run for over 9000 board games.
+
+If the hypothesis bears fruit, when designing expansions, game makers should always make the expansion harder than the existing game, since that suggests that harder games are more enjoyable and provide more opportunity for improving re-playability for a board game.
