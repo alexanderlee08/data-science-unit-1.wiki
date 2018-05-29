@@ -1,6 +1,6 @@
 For this research I picked: https://www.kaggle.com/gabrio/board-games-dataset-exploratory-analysis which is a dataset of boardgames.  The data set was constructed with the question of finding what combination of aspects correlate with a highly rated boardgame.
 
-A glance at the information available shows many detailed columns many of which are NAN.
+A glance at the information available shows many detailed columns many of which are NAN.  There are 90400 entries and 81 columns.  Much of this data isn't going to be relevant to the study.
 
 ```python
 RangeIndex: 90400 entries, 0 to 90399
@@ -92,14 +92,20 @@ There were previous examinations of the data, one of which was done fairly well 
 
 I study I decided to look into expansions.  I decide to not look at games with less than 5 ratings, and games that have a rating of 0.  I also want to compare the expansions with the game in question.  Since some games have multiple expansions, in those cases I decide to compare the mean of those expansions with the average stats of the original game.
 
+The relevant columns will be the name of the game (detail.name), the average rating (stats.average), the difficulty/weight of the game (stats.averageweight), and the number of ratings (stats.usersrated).
+
 Some questions to ask:
 
 1. Do expansions do better than the original game?
 2. What aspects make an expansion better or worse?
 
-Presumably, the expansions will do worse than the original game.  Since weights are the variable that make the original games better, let's take a look at that aspect in particular.
+Presumably, the expansions will often rate worse than the original game.  Game makers will want to offer an expansion for popular games.  To continually entice resale, these game makers will be interested in making expansions that are popular if not more popular than the original game.
+
+As weightier games are the variable that correlate with higher ratings, let's take a look at that aspect in particular.
 
 3. Do weights play a role in the higher ratings of the expansions? 
+
+To answer this question, we first need to compare the weights of the original with the weights of their expansion.  Since it makes no sense to compare the weights of expansions with an arbitrary original, we first need to match the mean of the expansions with the original and then see if there is any difference.  Since the two variables we are comparing are the weights and their rating we will do this comparison first with the rating and then with the weights.
 
 ```python
 import pandas as pd
@@ -110,23 +116,18 @@ from scipy import stats
 
 df = pd.read_csv('Google Drive/Python/BoardGames.csv')
 
-#Here we filter out games that do not have expansions.
-exp = df[df['attributes.boardgameexpansion'].notnull()]
+#Here we filter out games that do not have expansions, games that have a rating of zero and games with less than 5 users rating it.
+exp = df[(df['stats.usersrated'] > 5) & (df['stats.average'] != 0) & (df['attributes.boardgameexpansion'].notnull())]
 
-#This first line establishes the column, since iloc doesn't seem to allow adding new columns.
-exp.ix[0, 'expan.mean'] = float(0.0)
-for x in range(0, len(exp)):
-    if ((exp.iloc[x]['stats.average'] != 0) & (exp.iloc[x]['stats.usersrated'] > 5)):
-        #here I add the expansion mean to the relevant game.
-        exp.iloc[x, exp.columns.get_loc('expan.mean')] = float(df[df['details.name'].isin(exp.iloc[x]['attributes.boardgameexpansion'].split(','))]['stats.average'].mean())
+#Here we create a column 'expan.mean' which contains the mean of the average ratings of the expansions.
+exp['expan.mean'] = exp.groupby(['attributes.boardgameexpansion'])['stats.average'].transform(np.mean)
 
-#Now we make a copy without NA of the expansion and originals, with columns for the expansion weights, the expansions rating and the differences between the two measures.
+#Now we make a copy without NA of the expansion and originals after we store the difference in the original and expansion ratings.
 exp_nomissing = exp
-exp_nomissing['mean.dif'] = exp_nomissing.apply(lambda x: float(x['stats.average']) - float(x['expan.mean']), axis=1)
-exp_nomissing['mean.weight.dif'] = exp_nomissing.apply(lambda x: float(x['stats.averageweight']) - float(x['expan.weight']), axis=1)
+exp_nomissing['mean.dif'] = exp_nomissing['stats.average'] - exp_nomissing['expan.mean']
 exp_nomissing = exp.dropna(subset = ['expan.mean', 'mean.dif', 'stats.average'])
 
-#Creating the initial chart...
+#Creating the initial chart... for the ratings
 fig, (ax0, ax1) = plt.subplots(ncols=2, figsize=(10, 5))
 
 ax0.hist(exp_nomissing['stats.average'], 100, histtype='stepfilled', facecolor='b', alpha=0.25)
